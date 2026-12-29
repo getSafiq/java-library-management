@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Manage Books</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<header><div><a th:href="@{/books}">Catalog</a><a th:href="@{/admin/books}">Manage Books</a><a th:href="@{/admin/overdue}">Overdue Notices</a></div></header>
+<main>
+  <h1>Manage Books</h1>
+  <div th:if="${message}" class="alert" th:text="${message}"></div>
+  <div th:if="${error}" class="alert alert-err" th:text="${error}"></div>
+  <form th:action="@{/admin/books}" method="post">
+    <input name="isbn" placeholder="ISBN" required/>
+    <input name="title" placeholder="Title" required/>
+    <input name="author" placeholder="Author" required/>
+    <input name="category" placeholder="Category" required/>
+    <input name="publishedYear" type="number" value="2024" required/>
+    <input name="totalCopies" type="number" min="1" value="3" required/>
+    <button class="btn" type="submit">Add Book</button>
+  </form>
+  <table>
+    <thead><tr><th>Title</th><th>Author</th><th>ISBN</th><th>Copies</th></tr></thead>
+    <tbody>
+      <tr th:each="book : ${books}">
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.isbn}"></td>
+        <td th:text="${book.availableCopies + ' / ' + book.totalCopies}"></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

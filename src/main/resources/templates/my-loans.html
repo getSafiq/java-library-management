@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>My Loans</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<header><div><a th:href="@{/books}">Catalog</a><a th:href="@{/my-loans}">My Loans</a></div></header>
+<main>
+  <h1>My Loans</h1>
+  <div th:if="${message}" class="alert" th:text="${message}"></div>
+  <table>
+    <thead><tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr th:each="loan : ${loans}">
+        <td th:text="${loan.book.title}"></td>
+        <td th:text="${loan.borrowedAt}"></td>
+        <td th:text="${loan.dueAt}"></td>
+        <td th:text="${loan.status}"></td>
+        <td>
+          <form th:if="${loan.status.name() != 'RETURNED'}" th:action="@{'/loans/' + ${loan.id} + '/return'}" method="post">
+            <button class="btn" type="submit">Return</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Sign In</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<main style="max-width:420px;">
+  <h1>Library Sign In</h1>
+  <div th:if="${param.error}" class="alert alert-err">Invalid username or password.</div>
+  <form th:action="@{/login}" method="post">
+    <p><input type="text" name="username" placeholder="Username" required/></p>
+    <p><input type="password" name="password" placeholder="Password" required/></p>
+    <button class="btn" type="submit">Sign In</button>
+  </form>
+</main>
+</body>
+</html>

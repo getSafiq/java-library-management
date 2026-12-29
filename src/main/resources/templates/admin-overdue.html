@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Overdue Notifications</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<header><div><a th:href="@{/books}">Catalog</a><a th:href="@{/admin/books}">Manage Books</a><a th:href="@{/admin/overdue}">Overdue Notices</a></div></header>
+<main>
+  <h1>Overdue Loans &amp; Notification Log</h1>
+  <div th:if="${message}" class="alert" th:text="${message}"></div>
+  <form th:action="@{/admin/overdue/notify}" method="post">
+    <button class="btn" type="submit">Run Overdue Scan Now</button>
+  </form>
+  <h2>Sent Notifications</h2>
+  <table>
+    <thead><tr><th>Recipient</th><th>Subject</th><th>Sent At</th></tr></thead>
+    <tbody>
+      <tr th:each="n : ${notifications}">
+        <td th:text="${n.recipientEmail}"></td>
+        <td th:text="${n.subject}"></td>
+        <td th:text="${n.sentAt}"></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

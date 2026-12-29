@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"/><title>Library Catalog</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<header>
+  <div>
+    <a th:href="@{/books}">Catalog</a>
+    <a sec:authorize="isAuthenticated()" th:href="@{/my-loans}">My Loans</a>
+    <a sec:authorize="hasAnyRole('LIBRARIAN','ADMIN')" th:href="@{/admin/books}">Manage Books</a>
+    <a sec:authorize="hasAnyRole('LIBRARIAN','ADMIN')" th:href="@{/admin/overdue}">Overdue Notices</a>
+  </div>
+  <div>
+    <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Sign In</a>
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline;">
+      <button class="btn" type="submit">Sign Out</button>
+    </form>
+  </div>
+</header>
+<main>
+  <h1>Library Catalog</h1>
+  <div th:if="${message}" class="alert" th:text="${message}"></div>
+  <div th:if="${error}" class="alert alert-err" th:text="${error}"></div>
+  <form method="get" th:action="@{/books}">
+    <input type="text" name="q" placeholder="Search title, author, ISBN" th:value="${q}"/>
+    <input type="text" name="category" placeholder="Category" th:value="${category}"/>
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <table>
+    <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>ISBN</th><th>Available</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr th:each="book : ${books}">
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.category}"></td>
+        <td th:text="${book.isbn}"></td>
+        <td th:text="${book.availableCopies + ' / ' + book.totalCopies}"></td>
+        <td>
+          <form sec:authorize="isAuthenticated()" th:if="${book.availableCopies > 0}" th:action="@{'/books/' + ${book.id} + '/borrow'}" method="post">
+            <button class="btn" type="submit">Borrow</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
